@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Peressini · Friuli e Veneto (demo)</title>
+<meta name="description" content="Demo di restyling non ufficiale per Peressini, realizzata da CarlHost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gravel:#DCDAD3;--gravel2:#CDCAC1;--ink:#14201F;--turq:#1E8C88;--turq2:#166c69;--deep:#0F2A2E;--muted:#55605f;--line:rgba(20,32,31,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Karla,system-ui,sans-serif;background:var(--gravel);color:var(--ink);line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--turq);outline-offset:3px;border-radius:4px}
+.so{font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.95}
+.demo{background:var(--deep);color:#b8cccc;font-size:12.5px;text-align:center;padding:7px 14px;position:relative;z-index:60}.demo b{color:#fff}.demo a{color:#7fd6d1}
+.top{position:fixed;top:31px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);pointer-events:none}
+.top>*{pointer-events:auto;background:rgba(220,218,211,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px}
+.logo{padding:10px 16px;text-decoration:none;font-family:Sora;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.nav{display:flex;gap:2px;padding:5px}
+.nav a{text-decoration:none;font-size:14.5px;padding:9px 12px;border-radius:10px}
+.nav a:hover{background:rgba(20,32,31,.07)}
+.nav .wa{background:var(--turq);color:#fff;font-weight:700}
+@media(max-width:860px){.nav a:not(.wa){display:none}}
+
+.river{position:relative;height:380vh}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.labs{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:12px;color:var(--deep);padding-bottom:10px;white-space:nowrap;transition:opacity .4s}
+.lb b{display:block;font-family:Sora;font-weight:700;font-size:15px}
+.lb::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:8px;background:var(--deep)}
+.chap{position:absolute;left:clamp(16px,4vw,44px);bottom:clamp(30px,7vh,70px);max-width:600px;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none;background:rgba(220,218,211,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:24px 26px}
+.chap.on{opacity:1;transform:none;pointer-events:auto}
+.chap .yr{font-family:Sora;font-weight:700;color:var(--turq);font-size:15px;margin-bottom:8px}
+.chap h1,.chap h2{font-size:clamp(36px,4.6vw,72px)}
+.chap p{margin-top:12px;font-size:clamp(15.5px,1.2vw,18px);color:#33403f}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid transparent}
+.btn.t{background:var(--turq);color:#fff}.btn.t:hover{background:var(--turq2)}
+.btn.o{border-color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+
+.sec{max-width:1300px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(16px,4vw,44px)}
+.sec h2{font-size:clamp(40px,5.4vw,84px);max-width:900px}
+.sub{margin-top:16px;max-width:620px;font-size:clamp(16px,1.3vw,18.5px);color:#3a4645}
+.award{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--deep);color:#fff;border-radius:22px;padding:clamp(24px,4vw,44px);margin-top:10px}
+.award b{font-family:Sora;font-weight:800;font-size:clamp(60px,8vw,120px);line-height:.85;color:#7fd6d1;letter-spacing:-.05em}
+.award p{font-size:clamp(17px,1.5vw,22px);max-width:640px}
+@media(max-width:700px){.award{grid-template-columns:1fr}}
+.sedi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.sd{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.sd h3{font-family:Sora;font-weight:800;font-size:28px;letter-spacing:-.03em}
+.sd .ad{color:var(--muted);font-size:14.5px}
+.sd .br{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.sd .br i{font-style:normal;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#E6F3F2;color:var(--turq2)}
+.sd .h{font-size:14px;color:#3a4645;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.sd a{font-weight:700;text-decoration:none;color:var(--turq2)}
+@media(max-width:900px){.sedi{grid-template-columns:1fr}}
+.team{margin-top:44px}
+.tf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tf button{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700}
+.tf button.on{background:var(--ink);color:#fff}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.pp.hide{display:none}
+.av{width:46px;height:46px;border-radius:50%;background:var(--deep);color:#7fd6d1;display:grid;place-items:center;font-family:Sora;font-weight:700;flex:none}
+.pp b{display:block;font-size:15.5px}
+.pp span{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.pp a{font-size:13.5px;font-weight:700;text-decoration:none;color:var(--turq2)}
+.wa{background:var(--turq);color:#fff}
+.wa .sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.wa .sub{color:#d6efed}
+.box{background:var(--deep);border-radius:20px;padding:clamp(20px,3vw,28px)}
+.box .l{font-size:13px;color:#9cc3c1;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 14px;font-size:14.5px}
+.chips button.on{background:#fff;color:var(--ink);font-weight:700}
+.bub{background:#DCF8C6;color:#111b21;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:15px;margin-bottom:18px}
+.wa .btn.t{background:#fff;color:var(--deep)}
+@media(max-width:860px){.wa .sec{grid-template-columns:1fr}}
+footer{background:var(--deep);color:#8fa9a8;font-size:13.5px}
+footer .in{max-width:1300px;margin:0 auto;padding:40px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer b{color:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo di restyling</b> non ufficiale per Peressini, realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Storia, sedi e team dal sito attuale.</div>
+<header class="top"><a class="logo" href="#top">peressini</a>
+  <nav class="nav" aria-label="Principale"><a href="#sedi">Sedi</a><a href="#team">Il team</a><a href="tel:+390434562626">0434 562626</a><a class="wa" href="#whatsapp">WhatsApp</a></nav>
+</header>
+
+<main id="top">
+<section class="river" aria-label="Il Tagliamento, da San Daniele al mare">
+  <div class="stick">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="labs" id="labs" aria-hidden="true"></div>
+    <div class="chap" data-a="0" data-b=".24"><div class="yr">1963 · San Daniele del Friuli</div><h1 class="so">Da oltre 50 anni sulla strada con te.</h1><p>Tutto comincia con un'officina meccanica sulle rive del Tagliamento. Oggi Peressini è concessionaria Volkswagen, SEAT, CUPRA, Škoda e Veicoli Commerciali tra Pordenone, Udine e Venezia.</p><div class="cta"><a class="btn t" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Scrivici su WhatsApp</a><a class="btn o" href="#sedi">Le sedi</a></div></div>
+    <div class="chap" data-a=".26" data-b=".5"><div class="yr">1968 · 1978</div><h2 class="so">Prima officina, poi concessionaria Volkswagen.</h2><p>Nel 1968 la collaborazione con Volkswagen come officina autorizzata; dieci anni dopo, visti i risultati di vendita, la concessione ufficiale.</p></div>
+    <div class="chap" data-a=".52" data-b=".76"><div class="yr">2001 · 2013</div><h2 class="so">Fiume Veneto, Codroipo, Portogruaro.</h2><p>Nel 2001 la sede si sposta a Fiume Veneto, tra le prime in Italia con i nuovi standard della Casa. Poi Codroipo nel 2002 e Portogruaro nel 2013.</p></div>
+    <div class="chap" data-a=".78" data-b="1.01"><div class="yr">Oggi</div><h2 class="so">Cinque marchi, tre sedi, un gruppo.</h2><p>SEAT dal 2015, CUPRA Garage dal 2020, Škoda dal 2023. Dal 2019 Peressini fa parte del gruppo Sina.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="award rv"><b>2024</b><p>Peressini tra i premiati del <strong>Volkswagen Award Italia</strong>, il riconoscimento della Casa ai suoi concessionari.</p></div>
+</section>
+
+<section class="sec" id="sedi" style="padding-top:0">
+  <h2 class="so rv">Tre sedi, tra Friuli e Veneto.</h2>
+  <div class="sedi">
+    <article class="sd rv"><h3>Fiume Veneto</h3><span class="ad">Via Pontebbana 35, Pordenone</span><div class="br"><i>Volkswagen</i><i>Veicoli Commerciali</i><i>SEAT</i><i>CUPRA Garage</i><i>Škoda</i></div><div class="h">Vendita e assistenza<br><a href="tel:+390434562626">0434 562626</a></div></article>
+    <article class="sd rv"><h3>Codroipo</h3><span class="ad">Via Cavalcavia 40, Udine</span><div class="br"><i>Volkswagen</i><i>Veicoli Commerciali</i><i>Usato</i></div><div class="h">Vendita lun-ven 9:00-12:30, 14:30-19:00; sabato fino alle 18:30<br><a href="tel:+390432824411">0432 824411</a></div></article>
+    <article class="sd rv"><h3>Portogruaro</h3><span class="ad">Viale Udine 57, Venezia</span><div class="br"><i>Volkswagen</i><i>SEAT</i></div><div class="h">Vendita e assistenza<br><a href="tel:+39042174494">0421 74494</a></div></article>
+  </div>
+</section>
+
+<section class="sec" id="team" style="padding-top:0">
+  <h2 class="so rv">Parla con una persona, non con un centralino.</h2>
+  <p class="sub rv">Il team di Fiume Veneto con ruolo e contatto diretto, così sai subito chi chiamare.</p>
+  <div class="team rv">
+    <div class="tf" id="tf"><button class="on" data-f="all">Tutti</button><button data-f="v">Vendita</button><button data-f="f">Flotte</button><button data-f="s">Service</button></div>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section class="wa" id="whatsapp">
+  <div class="sec">
+    <div><h2 class="so">Scrivici dove sei.</h2><p class="sub">Scegli sede e richiesta: il messaggio arriva al WhatsApp Business di Peressini, pronto da inviare.</p></div>
+    <div class="box">
+      <div class="l">Sede</div><div class="chips" id="cS"><button class="on">Fiume Veneto</button><button>Codroipo</button><button>Portogruaro</button></div>
+      <div class="l">Mi serve</div><div class="chips" id="cW"><button class="on">un preventivo</button><button>un test drive</button><button>il service</button><button>un noleggio a lungo termine</button></div>
+      <div class="bub" id="bub"></div>
+      <a class="btn t" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><div><b>Peressini</b><br>Via Pontebbana 35, Fiume Veneto (PN) · P.IVA 01855370936</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+
+<script>
+const P=[["Stefano Libralato","Responsabile Volkswagen Veicoli Commerciali","0434 562646","v"],["Massimiliano Polese","Responsabile Flotte Volkswagen","0434 562626","f"],["Michele Bertoli","Consulente Flotte Volkswagen","0434 562654","f"],["Marco Pizzinato","Consulente alla vendita Volkswagen","0434 562658","v"],["Patrick Favret","Responsabile marca SEAT e CUPRA","0434 562643","v"],["Gianluca Pippo","Consulente SEAT e CUPRA Master","0434 562644","v"],["Gianluca Bresolin","Responsabile Usato Certificato","0434 562645","v"],["Andrea Freschet","Consulente alla vendita Usato","0434 562642","v"],["Luca Vallar","Delivery Specialist","0434 562648","v"],["Mauro Savoia","Responsabile Service","0434 562618","s"],["Aurora Carli","Responsabile Garanzia","0434 562626","s"],["Paolo Rigo","Responsabile Clienti","0434 562623","s"]];
+const pe=document.getElementById("people");
+pe.innerHTML=P.map(p=>`<div class="pp" data-f="${p[3]}"><div class="av">${p[0].split(" ").map(w=>w[0]).join("")}</div><div><b>${p[0]}</b><span>${p[1]}</span><a href="tel:+39${p[2].replace(/\s/g,"")}">${p[2]}</a></div></div>`).join("");
+document.getElementById("tf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tf button").forEach(x=>x.classList.toggle("on",x===b));pe.querySelectorAll(".pp").forEach(c=>c.classList.toggle("hide",b.dataset.f!=="all"&&c.dataset.f!==b.dataset.f));});
+let s="Fiume Veneto",w="un preventivo";
+function upd(){const t=`Salve, vorrei ${w} presso la sede Peressini di ${s}.`;document.getElementById("bub").textContent=t;document.getElementById("go").href="https://wa.me/393891199363?text="+encodeURIComponent(t);}
+[["cS",v=>s=v],["cW",v=>w=v]].forEach(([id,f])=>document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));f(b.textContent);upd();}));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const riv=document.querySelector(".river"),chaps=[...document.querySelectorAll(".chap")];window.__p=0;
+function onS(){const h=riv.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,(scrollY-riv.offsetTop)/h));window.__p=p;chaps.forEach(c=>c.classList.toggle("on",p>=+c.dataset.a&&p<+c.dataset.b));}
+addEventListener("scroll",onS,{passive:true});onS();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=document.getElementById("gl"),labs=document.getElementById("labs");
+let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){}
+if(r){
+const mobile=innerWidth<820;r.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.7));r.setClearColor(0xDCDAD3,1);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xDCDAD3,26,90);
+const cam=new THREE.PerspectiveCamera(48,1,.1,300);
+// braided river bed: z from -100 (north, San Daniele) to +100 (south, sea)
+const GLSL=`
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(p);p*=2.02;a*=.5;}return s;}
+float center(float z){return sin(z*.035)*9.+sin(z*.011+1.3)*14.;}
+float water(vec2 p){float c=center(p.y);float x=p.x-c;float w=0.;
+ for(int i=0;i<4;i++){float fi=float(i);float off=sin(p.y*(.09+fi*.031)+fi*2.1)*(3.+fi*1.4)+(fi-1.5)*2.2;float d=abs(x-off);w=max(w,1.-smoothstep(.35+fi*.08,.9+fi*.1,d));}
+ float bed=1.-smoothstep(9.,12.,abs(x));return w*bed;}`;
+const N=mobile?180:280;const geo=new THREE.PlaneGeometry(120,220,N,Math.floor(N*1.6));geo.rotateX(-Math.PI/2);
+const mat=new THREE.ShaderMaterial({uniforms:{uT:{value:0}},
+ vertexShader:GLSL+`uniform float uT;varying vec3 vW;varying float vWa;void main(){vec3 p=position;float wa=water(p.xz);float bank=smoothstep(10.,18.,abs(p.x-center(p.z)));
+  p.y=fbm(p.xz*.08)*1.4*bank+bank*.6-wa*.35+fbm(p.xz*.5)*.12;vW=p;vWa=wa;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+ fragmentShader:GLSL+`uniform float uT;varying vec3 vW;varying float vWa;
+ void main(){vec3 dx=dFdx(vW),dy=dFdy(vW);vec3 N=normalize(cross(dx,dy));if(N.y<0.)N=-N;float l=.55+.45*max(dot(N,normalize(vec3(-.4,.9,.3))),0.);
+  float bank=smoothstep(10.,18.,abs(vW.x-center(vW.z)));
+  vec3 gravel=mix(vec3(.84,.82,.77),vec3(.72,.7,.65),fbm(vW.xz*1.6));
+  vec3 grass=mix(vec3(.55,.6,.42),vec3(.42,.5,.34),fbm(vW.xz*.3));
+  vec3 c=mix(gravel,grass,bank);
+  float flow=fbm(vec2(vW.x*1.2,vW.z*.35-uT*.9));vec3 wc=mix(vec3(.12,.55,.55),vec3(.45,.8,.78),flow);wc+=pow(flow,6.)*.5;
+  c=mix(c*l,wc,smoothstep(.2,.6,vWa));
+  float d=length(vW.xz-cameraPosition.xz);c=mix(c,vec3(.863,.855,.827),smoothstep(26.,90.,d));
+  gl_FragColor=vec4(c,1.);}`,extensions:{derivatives:true}});
+scene.add(new THREE.Mesh(geo,mat));
+// prealps at the north
+const mts=new THREE.Shape();mts.moveTo(-150,0);[[-110,26],[-80,14],[-50,34],[-20,20],[10,40],[40,22],[70,32],[110,18],[150,28],[150,0]].forEach(([x,y])=>mts.lineTo(x,y));
+const mt=new THREE.Mesh(new THREE.ShapeGeometry(mts),new THREE.MeshBasicMaterial({color:0x9fb2b4,fog:false}));mt.position.set(0,0,-150);scene.add(mt);
+const mts2=mt.clone();mts2.material=new THREE.MeshBasicMaterial({color:0xbfcccc,fog:false});mts2.scale.set(1.3,1.35,1);mts2.position.z=-175;scene.add(mts2);
+// places
+const PL=[["San Daniele del Friuli","1963, la prima officina",-92,6],["Codroipo","dal 2002",-30,9],["Fiume Veneto","sede dal 2001",8,-22],["Portogruaro","dal 2013",70,-16]];
+const pins=PL.map(([n,d,z,dx])=>{const x=dx+ (Math.sin(z*.035)*9+Math.sin(z*.011+1.3)*14)*0+0;const el=document.createElement("div");el.className="lb";el.innerHTML=`<b>${n}</b>${d}`;labs.appendChild(el);
+ const pos=new THREE.Vector3((Math.sin(z*.035)*9+Math.sin(z*.011+1.3)*14)+dx,1.8,z);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,3,8),new THREE.MeshBasicMaterial({color:0x0F2A2E}));pole.position.copy(pos).add(new THREE.Vector3(0,-.2,0));scene.add(pole);
+ const top=new THREE.Mesh(new THREE.SphereGeometry(.32,16,10),new THREE.MeshBasicMaterial({color:0x1E8C88}));top.position.copy(pos).add(new THREE.Vector3(0,1.4,0));scene.add(top);return{el,p:pos.clone().add(new THREE.Vector3(0,1.9,0))};});
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<820?60:48;cam.updateProjectionMatrix();}
+addEventListener("resize",resize);resize();
+let mx=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
+let sm=0;const clock=new THREE.Clock();const v=new THREE.Vector3();const cx=z=>Math.sin(z*.035)*9+Math.sin(z*.011+1.3)*14;
+function frame(){const t=reduce?0:clock.getElapsedTime();sm+=(window.__p-sm)*(reduce?1:.05);
+ const z=-108+sm*170;cam.position.set(cx(z)+14+mx*4,13-sm*2,z);cam.lookAt(cx(z+16)-4,0,z+18);
+ mat.uniforms.uT.value=t;
+ pins.forEach(o=>{v.copy(o.p).project(cam);const vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;o.el.style.left=((v.x*.5+.5)*canvas.clientWidth)+"px";o.el.style.top=((-v.y*.5+.5)*canvas.clientHeight)+"px";o.el.style.opacity=vis?1:0;});
+ r.render(scene,cam);requestAnimationFrame(frame);}
+frame();
+}
+</script>
+</body>
+</html>
